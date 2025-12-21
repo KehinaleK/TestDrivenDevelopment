@@ -188,6 +188,60 @@ public class Yatzy {
         return 0;
     
     }    
+
+    // Small Straight : 
+    // si on a : 1, 2, 3, 4, 5  dans n'importe quel ordre on retourne 15
+    // sinon 0
+
+    public int smallStraight(int[] valeurs) {
+
+        for (int i = 1; i <=5; i++){
+            int count = countOccurencec(i, valeurs);
+            if (count != 1) {
+                return 0;
+            }
+        }
+
+        return 15;
+    }
+
+    // Large Straight : la meme chose mais avec 2, 3, 4, 5, 6
+
+    public int largeStraight(int[] valeurs) {
+
+        for (int i = 2; i <= 6; i++){
+            int count = countOccurencec(i, valeurs);
+            if (count != 1) {
+                return 0;
+            }
+        }
+
+        return 20;
+    }
+
+    // Full House : si on a two of a kind et three of a kind 
+    // si on a 2, 2, 3, 3, 3 on retourne la somme 8 sinon 0
+
+    public int fullHouse(int [] valeurs) {
+
+        int tripleValue = 0;
+        int pairValue = 0;
+
+        for(int i = 1; i <=6; i++) {
+            int count = countOccurencec(i, valeurs);
+            if (count == 3) {
+                tripleValue = i;
+            } else if (count == 2){
+                pairValue = i;
+            }
+        }
+
+        if (tripleValue != 0 && pairValue != 0) {
+            return 3*tripleValue + 2*pairValue;
+        }
+
+        return 0;   
+    }
     
     
 

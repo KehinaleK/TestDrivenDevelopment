@@ -118,9 +118,10 @@ public class TestYatzi {
         assertEquals(12, y.highestPair(des));
     }
 
+
     @Test
     public void testerHighestPairCas2() {
-        int [] des = {3, 3, 2, 1, 3};
+        int [] des = {3, 3, 2, 1, 1};
         assertEquals(6, y.highestPair(des));
     }
 
@@ -182,5 +183,86 @@ public class TestYatzi {
         assertEquals(8, y.fourOfAKind(des));
     }
 
-    
+    // Test pour smallStraight
+    @Test
+    public void  testerSmallStraightScore15() {
+        int [] des = {1, 2, 3, 4, 5};
+        assertEquals(15, y.smallStraight(des));
+    }
+
+    @Test
+    public void testerSmallStraightOrdreDiff() {
+        int [] des = {5, 2, 4, 1, 3};
+        assertEquals(15, y.smallStraight(des));
+    }
+
+    @Test
+    public void testerSmallStraightAvecDoublant() {
+        int [] des = {1, 2, 3, 4, 4};
+        assertEquals(0, y.smallStraight(des));
+    }
+
+    @Test
+    public void testerSmallStraightAvec6() {
+        int [] des = {1, 2, 3, 4, 6};
+        assertEquals(0, y.smallStraight(des));
+    }
+
+    // Test pour largeStraight
+    @Test
+    public void testerLargeStraightScore20() {
+        int [] des = {2, 3, 4, 5, 6};
+        assertEquals(20, y.largeStraight(des));
+    }
+
+    @Test
+    public void testerLargeStraightOrdreDiff() {
+        int [] des = {6, 5, 4, 3, 2};
+        assertEquals(20, y.largeStraight(des));
+    }
+
+    @Test
+    public void testerLargeStraightAvecDoublant() {
+        int [] des = {2, 3, 4, 5, 5};
+        assertEquals(0, y.largeStraight(des));
+    }
+
+    @Test
+    public void testerLargeStraightAvec1() {
+        int [] des = {1, 2, 3, 4, 5};
+        assertEquals(0, y.largeStraight(des));
+    }
+
+
+    // Tester pour Full House
+    @Test
+    public void testerFullHouseCorrect() {
+        int [] des = {2, 2, 3, 3, 3};
+        assertEquals(13, y.fullHouse(des));
+    }
+
+    @Test
+    public void testerFullHouseAvecDeuxPairs() {
+        int [] des = {2, 2, 3, 3, 5};
+        assertEquals(0, y.fullHouse(des));
+    }
+
+    @Test
+    public void testerFullHouseAvecUnTriple() {
+        int [] des = {2, 2, 2, 3, 4};
+        assertEquals(0, y.fullHouse(des));
+    }
+
+    @Test
+    public void testerFullHouseAvecUnPair() {
+        int [] des = {2, 2, 3, 4, 5};
+        assertEquals(0, y.fullHouse(des));
+    }
+
+    @Test
+    public void testerFullHouseAvecYatzy() {
+        int [] des = {2, 2, 2, 2, 2};
+        assertEquals(0, y.fullHouse(des));
+    }
+
 }

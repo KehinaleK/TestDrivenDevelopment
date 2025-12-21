@@ -147,7 +147,6 @@ public class Yatzy {
         }
 
         if (nbPairs == 2) {
-            System.out.println(res);
             return res;
         }
         else {
@@ -155,10 +154,27 @@ public class Yatzy {
         }
 
     }
-    
 
+    // Pour Three of a Kind
+    // Si on a 3 3 3 3 2, on retourne 3 + 3 + 3
+    // si on a 2, 1, 2, 1, 5 on retourne 0
+    // si on a 2, 2, 2, 5, 1, on retourne 2 + 2 + 2
 
+        
+    public int threeOfAKind(int[] valeurs) {
+
+        for (int i = 1; i <= 6; i++){
+            int count = countOccurencec(i, valeurs);
+            if (count >= 3) {
+                return i + i + i;
+            }
+        }
+
+        return 0;
     
+    }
+
+        
 
     
 

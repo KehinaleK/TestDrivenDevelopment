@@ -150,4 +150,22 @@ public class TestYatzi {
         assertEquals(0, y.doublePair(des));
     }
 
+    // Pour les tests three of a kind
+    @Test
+    public void testerThreeOfAKindcas1() {
+        int [] des = {1, 1, 1, 4, 5};
+        assertEquals(3, y.threeOfAKind(des));
+    }
+
+    @Test
+    public void testerThreeOfAKindcas2() {
+        int [] des = {3, 3, 3, 3, 5};
+        assertEquals(9, y.threeOfAKind(des));
+    }
+
+    @Test
+    public void testerThreeOfAKindcas3() {
+        int [] des = {1, 2, 2, 3, 5};
+        assertEquals(0, y.threeOfAKind(des));
+    }
 }

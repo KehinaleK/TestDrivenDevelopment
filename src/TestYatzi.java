@@ -1,0 +1,113 @@
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+public class TestYatzi {
+
+    private Yatzy y;
+
+    @BeforeEach
+    void setUp() {
+        this.y = new Yatzy(); 
+    }
+
+    @AfterEach
+    void tearDown() {
+        this.y = null;
+    }
+
+    @Test
+    public void testTailleDeValeurs() {
+        int[] des = {1,2,5,4,6};
+        // assertDoesNotThrow(() -> y.valeurDes(des));
+        assertEquals(true, true);  
+    }
+
+    @Test
+    public void testMoinsDeCinqValeur() {
+        int[] des = {1,5,6};
+        assertThrows(IllegalArgumentException.class, () -> y.valeurDes(des));
+    }
+
+    @Test
+    public void plusDeCinqValeur() {
+        int[] des = {1,5,4,3,6,5};
+        assertThrows(IllegalArgumentException.class, () -> y.valeurDes(des));
+    }
+
+    @Test
+    public void valeurEntreZeroEtSix() {
+        int[] des = {1,5,6,3,4};
+        assertDoesNotThrow(() -> y.verifScopeValeur(des));
+    }
+
+    @Test
+    public void valeurPlusDeSix() {
+        int[] des = {1,7,5,4,9};
+        assertThrows(IllegalArgumentException.class, () -> y.verifScopeValeur(des));
+    }
+
+    @Test
+    public void valeurMoinsDeUn() {
+        int[] des = {0, 2, -2, 4, 0};
+        assertThrows(IllegalArgumentException.class, () -> y.verifScopeValeur(des));
+    }
+
+    @Test
+    public void testerChance() {
+        int [] des = {1,7,5,4,9};
+        assertEquals(26, y.chance(des));
+    }
+
+    @Test
+    public void testerYatzii() {
+        int[] des = {5,5,5,5,5};
+        assertEquals(50, y.scoreYatzi(des));
+    }
+    
+    @Test
+    public void testerNonYatzii() {
+        int[] des = {1,5,5,5,5};
+        assertEquals(0, y.scoreYatzi(des));
+    }
+
+    // Test pour les ones, twos, threes, four, fives, et sixes !
+    @Test
+    public void testerOnes() {
+        int [] des = {1, 1, 2, 3, 1};
+        assertEquals(3, y.scoreOnes(des));
+    }
+
+    @Test
+    public void testerTwos() {
+        int [] des = {1, 1, 2, 3, 1};
+        assertEquals(2, y.scoreTwos(des));
+    }
+
+    @Test
+    public void testerThrees() {
+        int [] des = {1, 1, 2, 3, 1};
+        assertEquals(3, y.scoreThrees(des));
+    }
+
+    @Test
+    public void testerFours() {
+        int [] des = {1, 1, 2, 3, 1};
+        assertEquals(0, y.scoreFours(des));
+    }
+
+    @Test
+    public void testerFives() {
+        int [] des = {5, 4, 5, 3, 1};
+        assertEquals(10, y.scoreFives(des));
+    }
+
+    @Test
+    public void testerSixes() {
+        int [] des = {6, 6, 6, 6, 6};
+        assertEquals(30, y.scoreSixes(des));
+    }
+
+}

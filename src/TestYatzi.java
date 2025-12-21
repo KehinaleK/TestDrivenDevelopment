@@ -168,4 +168,19 @@ public class TestYatzi {
         int [] des = {1, 2, 2, 3, 5};
         assertEquals(0, y.threeOfAKind(des));
     }
+
+    // Tests pour 4 of a kind
+    @Test
+    public void testerFourOfAKindcas1() {
+        int [] des = {1, 2, 2, 3, 5};
+        assertEquals(0, y.fourOfAKind(des));
+    }
+
+    @Test
+    public void testerFourOfAKindcas2() {
+        int [] des = {2, 2, 2, 2, 5};
+        assertEquals(8, y.fourOfAKind(des));
+    }
+
+    
 }

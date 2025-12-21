@@ -174,27 +174,20 @@ public class Yatzy {
     
     }
 
-        
+    // Pareil mais pour 4 !
 
-    
+    public int fourOfAKind(int[] valeurs) {
 
-        // affiche le décompte des valeurs 1..6
-        /*System.out.println("Counts: " + counts);
-        int score;
         for (int i = 1; i <= 6; i++){
-            if (counts.get(i) == 5){
-                System.out.println("Yatziiiii");
-                score = 50;
-            }
-            else if (counts.get(i) == 4){
-                score = 4*i;
-                System.out.println("Score is " + score);           
+            int count = countOccurencec(i, valeurs);
+            if (count >= 4) {
+                return i + i + i + i;
             }
         }
 
-    }*/
-
-
+        return 0;
+    
+    }    
     
     
 
@@ -202,7 +195,3 @@ public class Yatzy {
 
 }
 
-
-/*Map<Integer,Integer> counts = new HashMap<>();
-        for(int k = 1; k <= 6; k++){
-            counts.put(k, 0);*/

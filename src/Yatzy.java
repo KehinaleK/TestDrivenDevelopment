@@ -108,6 +108,24 @@ public class Yatzy {
         return 6 * count;
     }
     
+    // Pour PAIR, donc, retourner la somme de la plus haute paire
+    // Donc, ici on retourn 2 * le nombre qui apparait au moins deux fois
+    // genre pour 3 3 3 2 1, on retourne 3 + 3, ou alors pour 6 6 2 1 4, on retourne 6 + 6
+
+    public int highestPair(int[] valeurs) {
+        
+        int maxNum = 0;
+
+        for (int i = 1; i <= 6; i++){
+            int count = countOccurencec(i, valeurs);
+            if (count >= 2) {
+                maxNum = i;
+            }
+        }
+
+        return 2 * maxNum;
+
+    }
     
 
 

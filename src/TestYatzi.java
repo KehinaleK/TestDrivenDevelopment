@@ -110,4 +110,25 @@ public class TestYatzi {
         assertEquals(30, y.scoreSixes(des));
     }
 
+    // Test pour Highest Pair
+
+    @Test
+    public void testerHighestPairCas1() {
+        int [] des = {6, 6, 2, 1, 3};
+        assertEquals(12, y.highestPair(des));
+    }
+
+    @Test
+    public void testerHighestPairCas2() {
+        int [] des = {3, 3, 2, 1, 3};
+        assertEquals(6, y.highestPair(des));
+    }
+
+    @Test
+    public void testerHighestPairCas3() {
+        int [] des = {1, 2, 3, 4, 5};
+        assertEquals(0, y.highestPair(des));
+    }
+
+
 }

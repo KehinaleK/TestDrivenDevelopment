@@ -123,7 +123,36 @@ public class Yatzy {
             }
         }
 
-        return 2 * maxNum;
+        return maxNum + maxNum;
+
+    }
+
+    // Pour les paires doubles ! 
+    // ici on a un resultat diff de 0 seulement si on a deux paires.
+    // donc si on a 2 2 1 1 4, on renvoie 1 + 1 + 2 + 2
+    // si on a 3 3 1 2 4, on renvoie 0, si on a 3 3 3 2 2, on renvoie 3 + 3 + 2 + 2
+
+    public int doublePair(int[] valeurs) {
+        
+        int nbPairs = 0;
+        int res = 0;
+
+        for (int i = 1; i <= 6; i++){
+            int count = countOccurencec(i, valeurs);
+            if (count >= 2) {
+                nbPairs += 1;
+                res += (i + i);
+
+            }
+        }
+
+        if (nbPairs == 2) {
+            System.out.println(res);
+            return res;
+        }
+        else {
+            return 0;
+        }
 
     }
     

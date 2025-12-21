@@ -130,5 +130,24 @@ public class TestYatzi {
         assertEquals(0, y.highestPair(des));
     }
 
+    // Tests pour les double pairs
+
+    @Test
+    public void testerDoublePaircas1() {
+        int [] des = {1, 1, 2, 2, 3};
+        assertEquals(6, y.doublePair(des));
+    }
+
+    @Test
+    public void testerDoublePaircas2() {
+        int [] des = {1, 1, 3, 3, 3};
+        assertEquals(8, y.doublePair(des));
+    }
+
+    @Test
+    public void testerDoublePaircas3() {
+        int [] des = {1, 1, 3, 4, 5};
+        assertEquals(0, y.doublePair(des));
+    }
 
 }

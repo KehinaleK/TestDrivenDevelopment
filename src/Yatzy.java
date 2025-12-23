@@ -1,251 +1,180 @@
+// Hello ! 
+// Here is the Yatzy file with all of the functions created
+// to handle different game modes and situations.
+// We tried to refactore it as much as possible to avoid repeating 
+// code when possible while still making it readable !
+
 public class Yatzy {
+    
 
-    public static void main(String[] args) {
-        Yatzy yatzy = new Yatzy();
-        
-        int[] desValides = {1,3,6,4,2};
-
-        yatzy.valeurDes(desValides);
-        yatzy.verifScopeValeur(desValides);
-        yatzy.chance(desValides);
-        
+    public void validateDiceValues(int[] values){
+        verifLenValues(values);
+        verifScopeValues(values);
     }
 
-    // définir le dés
-    
-    /* créer une instance seulement si le lancé est bon */
-    public void valeurDes(int[] valeurs){
-        if (valeurs.length != 5) {
-            throw new IllegalArgumentException("Il faut avoir 5 dés");
-            
+    // To check if we have enough/too much values.
+    public void verifLenValues(int[] values){
+        if (values.length != 5) {
+            throw new IllegalArgumentException("The dice must output 5 values !");
         }
     }
-    
-    public void verifScopeValeur(int[] valeurs){
-        for(int v : valeurs){
+
+    // To check that we have enou
+    public void verifScopeValues(int[] values){
+        for(int v : values){
             if (v < 1 || v > 6) {
-                throw new IllegalArgumentException("Les valeurs doit etre entre 1 et 6");    
+                throw new IllegalArgumentException("The values of the dice must be between 1 and 6.");    
             }
         }
     }
+    
 
-
-    /* implémentation Chance */
-    public int chance(int[] valeurs) {
-
-        int somme = 0;
-
-        for(int v:valeurs){
-            somme += v;
-        }
-
-        return somme;
-
-    }
-
-    public int countOccurencec(int i, int[] valeurs) {
-
+    // Functional function (nice) to count the 
+    // num of occurences of one value in the output of
+    // the dice. We use it for multiple categories.
+    public int countOccurencec(int i, int[] values) {
         int count = 0;
-        
-        for(int v:valeurs) {
+        for(int v:values) {
             if (v == i) {
                 count ++;
             }
         }
-       
         return count;
     }
 
-    public int scoreYatzi(int[] valeurs) {
-        
-        for(int v: valeurs) {
-            int count = countOccurencec(v, valeurs);
+    // Cateory Chance ! ---------------------------------------------------------
+    // The score is the sum of all the values of the dice.
+    public int scoreChance(int[] values) {
+        validateDiceValues(values);
+        int somme = 0;
+        for(int v:values){
+            somme += v;
+        }
+        return somme;
+    }
 
+    // Category Yatzi ! ---------------------------------------------------------
+    // The score is 50 if all of the values are the same.
+    // Sinon, 0 pointé. 
+    public int scoreYatzi(int[] values) {
+        validateDiceValues(values);
+        for(int v: values) {
+            int count = countOccurencec(v, values);
             if (count == 5) {
                 return 50;    
             }
-
-            
-        }return 0;
+        }
+        return 0;
     }
 
-    // Fonctions pour les ones, twos, threes, fours, fives et sixes!
-    // à refactorer, faire une fonction plus générale ! 
+    // Categories scoresNumber (ones, twos...) ---------------------------------------------------------
+    // For this one, the score is the number we choose
+    // times its number of occurences in the dice values.
 
-    public int scoreOnes(int[] valeurs) {
-
-        int count = countOccurencec(1, valeurs);
-        return 1 * count;
-    }
-
-    public int scoreTwos(int[] valeurs) {
-
-        int count = countOccurencec(2, valeurs);
-        return 2 * count;
-    }
-
-    public int scoreThrees(int[] valeurs) {
-
-        int count = countOccurencec(3, valeurs);
-        return 3 * count;
-    }
-
-    public int scoreFours(int[] valeurs) {
-
-        int count = countOccurencec(4, valeurs);
-        return 4 * count;
-    }
-
-    public int scoreFives(int[] valeurs) {
-
-        int count = countOccurencec(5, valeurs);
-        return 5 * count;
+    // We make a general function, because the logic
+    // is the same for all nums.
+    public int scoreNumber(int i, int[] values){
+        validateDiceValues(values);
+        int count = countOccurencec(i, values);
+        return i * count;
     }
     
-    public int scoreSixes(int[] valeurs) {
-
-        int count = countOccurencec(6, valeurs);
-        return 6 * count;
-    }
-    
-    // Pour PAIR, donc, retourner la somme de la plus haute paire
-    // Donc, ici on retourn 2 * le nombre qui apparait au moins deux fois
-    // genre pour 3 3 3 2 1, on retourne 3 + 3, ou alors pour 6 6 2 1 4, on retourne 6 + 6
-
-    public int highestPair(int[] valeurs) {
-        
+    // Category PAIR ! ---------------------------------------------------------
+    // For this one, we return the sum of the highest pair.
+    // So, we have to return the highest num in a pair times 2 !
+    // If it appears three times (3,3,3,4,2), we still only
+    // return 3 + 3.
+    public int scoreHighestPair(int[] values) {
+        validateDiceValues(values);
         int maxNum = 0;
-
         for (int i = 1; i <= 6; i++){
-            int count = countOccurencec(i, valeurs);
+            int count = countOccurencec(i, values);
             if (count >= 2) {
                 maxNum = i;
             }
         }
-
         return maxNum + maxNum;
-
     }
 
-    // Pour les paires doubles ! 
-    // ici on a un resultat diff de 0 seulement si on a deux paires.
-    // donc si on a 2 2 1 1 4, on renvoie 1 + 1 + 2 + 2
-    // si on a 3 3 1 2 4, on renvoie 0, si on a 3 3 3 2 2, on renvoie 3 + 3 + 2 + 2
-
-    public int doublePair(int[] valeurs) {
-        
+    // Category double Pair ! ---------------------------------------------------------
+    // Here, we return a 0 only if we don't have two pairs
+    // of two different numbers. 
+    // If we have two pairs (of diff nums), we return the sum
+    // of these two nums. So 2,2,1,1, returns 1+1+2+2
+    // and 3,3,1,2,4 returns 0 and 3,3,3,2,2 returns 3+3+2+2
+    public int scoreDoublePair(int[] values) {
+        validateDiceValues(values);
         int nbPairs = 0;
         int res = 0;
-
         for (int i = 1; i <= 6; i++){
-            int count = countOccurencec(i, valeurs);
+            int count = countOccurencec(i, values);
             if (count >= 2) {
                 nbPairs += 1;
                 res += (i + i);
-
             }
         }
-
         if (nbPairs == 2) {
             return res;
         }
         else {
             return 0;
         }
-
     }
 
-    // Pour Three of a Kind
-    // Si on a 3 3 3 3 2, on retourne 3 + 3 + 3
-    // si on a 2, 1, 2, 1, 5 on retourne 0
-    // si on a 2, 2, 2, 5, 1, on retourne 2 + 2 + 2
-
+    // Categories numberOfAKind ! ---------------------------------------------------------
+    // Here, these ofAKind categories return one number times of the number we choose.
+    // If we look at threeOfAKind, and we have 3 1, we return 1+1+1. 
+    // If we have 3,3,3,3,2, we return 3+3+3.
         
-    public int threeOfAKind(int[] valeurs) {
-
+    public int scoreNumberOfAKind(int num, int[] values) {
+        validateDiceValues(values);
         for (int i = 1; i <= 6; i++){
-            int count = countOccurencec(i, valeurs);
-            if (count >= 3) {
-                return i + i + i;
+            int count = countOccurencec(i, values);
+            if (count >= num) {
+                return i * num;
             }
         }
-
         return 0;
-    
     }
 
-    // Pareil mais pour 4 !
-
-    public int fourOfAKind(int[] valeurs) {
-
-        for (int i = 1; i <= 6; i++){
-            int count = countOccurencec(i, valeurs);
-            if (count >= 4) {
-                return i + i + i + i;
-            }
-        }
-
-        return 0;
-    
-    }    
-
-    // Small Straight : 
-    // si on a : 1, 2, 3, 4, 5  dans n'importe quel ordre on retourne 15
-    // sinon 0
-
-    public int smallStraight(int[] valeurs) {
-
-        for (int i = 1; i <=5; i++){
-            int count = countOccurencec(i, valeurs);
-            if (count != 1) {
+    // Categories small straight et large straight ! ---------------------------------------------------------
+    // For the small one, if we have 1, 2, 3, 4, 5, in any order, we return 15,
+    // otherwise, 0 pointé.
+    // For the large one, it's the same but with 2, 3, 4, 5 and 6.
+    public int scoreSizeStraight(int leftScope, int rightScope, int[] values) {
+        validateDiceValues(values);
+        int sum = 0;
+        for (int i = leftScope; i <=rightScope; i++){
+            int count = countOccurencec(i, values);
+            if (count != 1){
                 return 0;
             }
-        }
-
-        return 15;
-    }
-
-    // Large Straight : la meme chose mais avec 2, 3, 4, 5, 6
-
-    public int largeStraight(int[] valeurs) {
-
-        for (int i = 2; i <= 6; i++){
-            int count = countOccurencec(i, valeurs);
-            if (count != 1) {
-                return 0;
+            else{
+                sum += i;
             }
         }
-
-        return 20;
+        return sum;
     }
 
-    // Full House : si on a two of a kind et three of a kind 
-    // si on a 2, 2, 3, 3, 3 on retourne la somme 8 sinon 0
-
-    public int fullHouse(int [] valeurs) {
-
+    // Category Full House ! --------------------------------------------------------- 
+    // If we have a pair and a 3 of a kind !
+    // We return the sum of all values, sinon hop là 0.
+    public int scoreFullHouse(int [] values) {
+        validateDiceValues(values);
         int tripleValue = 0;
         int pairValue = 0;
-
         for(int i = 1; i <=6; i++) {
-            int count = countOccurencec(i, valeurs);
+            int count = countOccurencec(i, values);
             if (count == 3) {
                 tripleValue = i;
             } else if (count == 2){
                 pairValue = i;
             }
         }
-
         if (tripleValue != 0 && pairValue != 0) {
             return 3*tripleValue + 2*pairValue;
         }
-
         return 0;   
     }
-    
-    
-
-    
-
 }
 
